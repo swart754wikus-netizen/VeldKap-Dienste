@@ -15,6 +15,21 @@
 </head>
 <body>
 
+<div class="utility-bar">
+  <div class="container utility-bar-inner">
+    <div class="utility-links">
+      <a href="tel:+27645289171">064 528 9171</a>
+      <a href="https://wa.me/27645289171" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="utility-links">
+      <span>Mon&ndash;Fri 8-5 &middot; Sat 8-1</span>
+      <a class="utility-social" href="https://www.facebook.com/share/1C6HtpinKC/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Veldkap Dienste on Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
 <header class="site-header">
   <div class="container header-inner">
     <a href="index.html" class="logo">
@@ -34,6 +49,7 @@
   <section class="category-hero" id="category-hero">
     <div class="container category-hero-inner" id="category-hero-inner">
       <div class="category-hero-text">
+        <span class="category-hero-eyebrow" id="category-hero-eyebrow"></span>
         <h1 id="catalog-title">Category</h1>
         <p id="catalog-tagline">Petrol brush cutters for clearing overgrowth and tough vegetation.</p>
       </div>
@@ -60,17 +76,7 @@
 
         <div class="catalog-panel">
           <input type="text" id="catalog-search" class="catalog-search" placeholder="Search brand or model, e.g. Husky">
-          <div class="price-table-wrap">
-            <table class="price-table">
-              <thead>
-                <tr>
-                  <th>Product</th>
-                  <th class="price-col"></th>
-                </tr>
-              </thead>
-              <tbody id="catalog-rows"></tbody>
-            </table>
-          </div>
+          <div class="shop-grid" id="catalog-rows"></div>
           <p id="catalog-empty" class="catalog-empty" hidden>No matching items. <a href="tel:+27645289171">Call 064 528 9171</a> — we may still have it in stock.</p>
         </div>
 

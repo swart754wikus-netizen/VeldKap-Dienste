@@ -4,6 +4,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 const catalog = {
   brushcutters: {
     title: "Brush Cutters",
+    eyebrow: "Cutting Equipment",
     tagline: "Petrol brush cutters for clearing overgrowth and tough vegetation.",
     photo: "images/hero-brushcutter.jpg",
     items: [
@@ -52,6 +53,7 @@ const catalog = {
   },
   chainsaws: {
     title: "Chainsaws",
+    eyebrow: "Cutting Equipment",
     tagline: "Reliable chainsaws for pruning, felling and firewood prep.",
     photo: "images/hero-chainsaw.jpg",
     photoPosition: "50% 40%",
@@ -63,6 +65,7 @@ const catalog = {
   },
   blowers: {
     title: "Blowers",
+    eyebrow: "Cleanup Equipment",
     tagline: "Handheld and backpack blowers for clearing leaves and debris.",
     photo: "images/hero-blower.jpg",
     photoPosition: "50% 45%",
@@ -74,6 +77,7 @@ const catalog = {
   },
   hedgetrimmers: {
     title: "Hedge Trimmers",
+    eyebrow: "Cutting Equipment",
     tagline: "Petrol and electric hedge trimmers for a sharp, even finish.",
     photo: "images/hero-hedgetrimmer.jpg",
     photoPosition: "50% 45%",
@@ -121,6 +125,7 @@ const catalog = {
   },
   mowers: {
     title: "Lawn Mowers",
+    eyebrow: "Mowing Equipment",
     tagline: "Push, self-propelled and ride-on mowers for gardens of every size.",
     photo: "images/hero-mowers.jpg",
     photoPosition: "50% 60%",
@@ -132,6 +137,7 @@ const catalog = {
   },
   earthaugers: {
     title: "Earth Augers",
+    eyebrow: "Digging Equipment",
     tagline: "Petrol earth augers for fast, effortless hole digging.",
     photo: "images/hero-earthauger.jpg",
     photoPosition: "50% 35%",
@@ -143,6 +149,7 @@ const catalog = {
   },
   spareparts: {
     title: "Spare Parts & Accessories",
+    eyebrow: "Parts & Accessories",
     tagline: "Replacement engines, blades, cords, oils and consumables to keep equipment running.",
     photo: "images/hero-spareparts.jpg",
     photoPosition: "50% 55%",
@@ -166,6 +173,7 @@ const catalog = {
 const heroEl = document.getElementById("category-hero");
 const titleEl = document.getElementById("catalog-title");
 const taglineEl = document.getElementById("catalog-tagline");
+const eyebrowEl = document.getElementById("category-hero-eyebrow");
 const photoEl = document.getElementById("category-hero-photo");
 const pageTitleEl = document.getElementById("page-title");
 
@@ -173,6 +181,7 @@ function applyHero(category, titleText, taglineText) {
   titleEl.textContent = titleText;
   titleEl.classList.toggle("is-long", titleText.length > 32);
   taglineEl.textContent = taglineText;
+  if (eyebrowEl) eyebrowEl.textContent = category.eyebrow || "";
   if (pageTitleEl) pageTitleEl.textContent = `${titleText} | Veldkap Dienste`;
 
   if (category.photo) {
@@ -212,26 +221,33 @@ if (rowsEl) {
 
   function renderRows(items) {
     rowsEl.innerHTML = items
-      .map(
-        (item) => `
-        <tr class="price-row" data-href="product.html?cat=${categoryKey}&item=${item.slug}">
-          <td>
-            <span class="price-item-name"><strong>${item.brand}</strong> ${item.model}</span>
+      .map((item) => {
+        const inStock = item.inStock !== false;
+        return `
+        <div class="shop-card" data-href="product.html?cat=${categoryKey}&item=${item.slug}">
+          <div class="shop-card-photo-wrap">
+            <span class="stock-badge${inStock ? "" : " out-of-stock"}">${inStock ? "In Stock" : "Out of Stock"}</span>
+            <img class="shop-card-photo" src="${category.photo}" alt="" loading="lazy">
+          </div>
+          <div class="shop-card-body">
+            <span class="shop-card-name"><strong>${item.brand}</strong>${item.model}</span>
             ${item.tierLabel ? `<span class="tier-pill tier-${item.tier}">${item.tierLabel}</span>` : ""}
-          </td>
-          <td class="price-col">Get Quote</td>
-        </tr>`
-      )
+            <div class="shop-card-footer">
+              <span class="shop-card-cta${inStock ? "" : " is-notify"}">${inStock ? "Get Quote" : "Notify Me"}</span>
+            </div>
+          </div>
+        </div>`;
+      })
       .join("");
     emptyEl.hidden = items.length > 0;
-    rowsEl.closest(".price-table-wrap").hidden = items.length === 0;
+    rowsEl.hidden = items.length === 0;
   }
 
   renderRows(activeItems);
 
   rowsEl.addEventListener("click", (e) => {
-    const row = e.target.closest(".price-row");
-    if (row) window.location.href = row.dataset.href;
+    const card = e.target.closest(".shop-card");
+    if (card) window.location.href = card.dataset.href;
   });
 
   searchEl.addEventListener("input", () => {
@@ -260,8 +276,22 @@ if (rowsEl) {
   if (canonicalEl) canonicalEl.href = `https://www.veldkapdienste.co.za/product.html?cat=${categoryKey}&item=${item.slug}`;
 
   productNameEl.textContent = displayName;
-  const quoteMessage = encodeURIComponent(`Hi, I'd like a quote for the ${item.brand} ${item.model}.`);
-  document.getElementById("product-quote-link").href = `https://wa.me/27645289171?text=${quoteMessage}`;
+
+  const inStock = item.inStock !== false;
+  const quoteLinkEl = document.getElementById("product-quote-link");
+  if (inStock) {
+    const quoteMessage = encodeURIComponent(`Hi, I'd like a quote for the ${item.brand} ${item.model}.`);
+    quoteLinkEl.href = `https://wa.me/27645289171?text=${quoteMessage}`;
+    quoteLinkEl.textContent = "Get a Quote";
+  } else {
+    const notifyMessage = encodeURIComponent(`Hi, please let me know when the ${item.brand} ${item.model} is back in stock.`);
+    quoteLinkEl.href = `https://wa.me/27645289171?text=${notifyMessage}`;
+    quoteLinkEl.textContent = "Notify Me";
+  }
+
+  const stockBadgeEl = document.getElementById("product-stock-badge");
+  stockBadgeEl.textContent = inStock ? "In Stock" : "Out of Stock";
+  stockBadgeEl.classList.toggle("out-of-stock", !inStock);
 
   const badgeLabelEl = document.getElementById("product-badge-label");
   if (item.tierLabel) {
